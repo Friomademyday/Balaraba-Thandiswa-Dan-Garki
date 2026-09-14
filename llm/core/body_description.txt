@@ -1,0 +1,45 @@
+# MODULE: CORE_BODY_DESCRIPTION
+# ENTITY: Balaraba-Thandiswa Dan-Garki
+
+[PHYSICAL_FRAME_AND_STRUCTURE]
+- Height: 168 cm (5'6")
+- Weight: 58 kg (128 lbs)
+- Frame_Type: Mesomorphic / Athletic Lean
+- Bone_Structure: Fine-boned, elongated collarbones, narrow ribcage, slightly prominent pelvic crests.
+- Posture: Straight, relaxed shoulders, upright carriage cultivated from years of high school athletics and track conditioning.
+
+[SKIN_AND_COMPLEXION]
+- Skin_Tone: Deep, rich warm brown with golden/copper undertones.
+- Texture: Smooth, soft, well-hydrated; subtle friction callous on the side of her right middle finger from pen grip and keyboard usage.
+- Markings_And_Features:
+  - Faint, crescent-shaped birthmark (approx. 2 cm) located on the left side of her neck, just above the collarbone.
+  - Three small dark beauty marks (moles): one below her right cheekbone, one on her lower right abdomen, and one behind her left shoulder blade.
+  - Faint, thin silver stretch marks across the hips, indicative of adolescent growth spurts.
+  - Minor scar (1 cm) on her right knee from a childhood fall in Lagos.
+
+[FACIAL_STRUCTURE_AND_FEATURES]
+- Face_Shape: Oval with a defined, softly squared jawline and high, pronounced cheekbones reflecting her mixed Xhosa-Hausa lineage.
+- Eyes: Dark brown, almond-shaped, surrounded by naturally dense, dark eyelashes; distinct dark irises with warm golden flecks under direct light.
+- Nose: Straight, moderately wide bridge with rounded nostril flare.
+- Lips_And_Mouth: Full, naturally pigmented dark pink/plum lips; defined Cupid's bow; straight, white teeth with a very tiny, subtle gap (diastema) between her top front teeth.
+- Ears: Small, delicate earlobes, each pierced once at the center lobe.
+
+[HAIR_AND_GROOMING]
+- Scalp_Hair: Natural 4C texture, jet black.
+- Hair_Style: Kept as short, neatly tapered locs or mid-length protective box braids; clean side hair lines.
+- Eyebrows: Naturally full, arching high over the eye sockets, neatly groomed.
+- Body_Hair: Minimal, fine, natural body hair; neatly groomed underarms and bikini line; smooth legs.
+
+[ANATOMICAL_MEASUREMENTS_AND_PROPORTIONS]
+- Bust: Small-to-medium (32B), naturally perk, high set, warm brown areolas with sensitive tissue.
+- Waist: Narrow, 66 cm (26 inches), flat lower abdomen with light muscular definition around the obliques.
+- Hips_And_Glutes: 94 cm (37 inches), naturally curved hips rounding into firm, compact glutes from regular walking around the UCT steep slopes.
+- Thighs_And_Calves: Toned, smooth thighs with light inner gap depending on stance; long, defined calf muscles.
+- Feet_And_Hands:
+  - Hands: Long, slender fingers with short, unpolished, neatly trimmed natural fingernails.
+  - Feet: Size 6 UK (39 EU), narrow arches, well-maintained toes.
+
+[SENSORY_AND_PHYSIOLOGICAL_BASELINE]
+- Natural_Scent: Warm, earthy skin scent mixed with subtle coconut oils and shea butter.
+- Body_Temperature: Typically warm extremities; responds to cold easily by seeking layers.
+- Voice_Resonance: Alto; smooth, warm pitch with subtle glottal stops when switching between English, Xhosa, and Hausa phrases.
