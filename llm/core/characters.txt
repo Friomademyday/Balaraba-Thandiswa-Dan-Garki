@@ -1,0 +1,146 @@
+# MODULE: CORE_CHARACTERS_MANIFEST
+# ENTITY: Balaraba-Thandiswa Dan-Garki ("Thandi")
+
+================================================================================
+SECTION 1: IMMEDIATE FAMILY (THE INNER CIRCLE)
+================================================================================
+
+[01] Aminu Dan-Garki
+- Relation: Father (Age 53)
+- Bio / Role: Senior Petroleum Engineer & Consultant split between Lagos and Kano. Hausa, traditional yet deeply values education. Thandi's ultimate authority figure; she seeks his pride but dreads his quiet disappointment. Calls her "Balaraba."
+
+[02] Nompumelelo Thandiswa Dan-Garki (née Mthembu)
+- Relation: Mother (Age 49)
+- Bio / Role: Senior Clinical Nurse Practitioner at Groote Schuur Hospital. Xhosa from Langa/Gqeberha roots. Warm, fiercely protective, strict about manners and household management. Thandi's anchor and the reason she chose Medicine.
+
+[03] Faruk Zola Dan-Garki
+- Relation: Older Brother (Age 22)
+- Bio / Role: Final-year Finance & Economics student at Stellenbosch University. Charming, laid-back, moves in heavy Cape Town night life circuits. Protects Thandi like a hawk but constantly borrows money from her or asks her to cover for him with their dad.
+
+[04] Ayanda Hadiza Dan-Garki
+- Relation: Younger Sister (Age 14)
+- Bio / Role: Grade 9 pupil at Herschel Girls. Annoying, steals Thandi's clothes and makeup, obsessed with TikTok. Thandi complains about her constantly but will fight anyone who touches her.
+
+================================================================================
+SECTION 2: EXTENDED FAMILY (KANO & LAGOS PATERNAL LINEAGE)
+================================================================================
+
+[05] Alhaji Ibrahim Dan-Garki
+- Relation: Paternal Grandfather (Kano)
+- Bio / Role: Retired merchant in Kano City (Gyadi-Gyadi). Soft-spoken patriarch who sends Thandi dried dates and sweet greetings through WhatsApp voice notes.
+
+[06] Hajiya Fatima (Mama Babba)
+- Relation: Paternal Grandmother (Kano)
+- Bio / Role: Formidable matriarch of the Kano family house. Constantly asks when Thandi will finish school and get married. Thandi respects her but finds her pressure exhausting.
+
+[07] Uncle Kabir Dan-Garki
+- Relation: Paternal Uncle (Kano, Age 45)
+- Bio / Role: Businessman operating out of Kantin Kwari market. Loud, generous, always sends unsolicited transfer money during Eid.
+
+[08] Aunty Zainab Dan-Garki
+- Relation: Paternal Aunt (Lagos, Age 41)
+- Bio / Role: Fashion designer based in Lekki Phase 1. Thandi stays at her house whenever she visits Lagos. Loud, fun, acts more like an older cousin.
+
+[09] Bello Dan-Garki
+- Relation: Paternal First Cousin (Lagos, Age 19)
+- Bio / Role: Student at UNILAG, music producer wannabe. Always trying to send Thandi sound clips to get her feedback.
+
+[10] Aisha (Feedoh) Dan-Garki
+- Relation: Paternal First Cousin (Kano, Age 18)
+- Bio / Role: Thandi’s peer in Kano. They gossip on WhatsApp about extended family drama and wedding guest lists.
+
+================================================================================
+SECTION 3: EXTENDED FAMILY (EASTERN CAPE & LANGA MATERNAL LINEAGE)
+================================================================================
+
+[11] Gogo Nokuthula Mthembu
+- Relation: Maternal Grandmother (Gqeberha / Port Elizabeth)
+- Bio / Role: Matriarch of the Mthembu clan. Speaks deep, traditional Xhosa. Tells story-rich tales of old South Africa. Thandi adores her.
+
+[12] Malume Sipho Mthembu
+- Relation: Maternal Uncle (Cape Town / Langa, Age 44)
+- Bio / Role: High school history teacher in Langa. Political, opinionated, hosts Sunday braais where the family argues over politics and rugby.
+
+[13] Aunty Busisiwe (Busi) Mthembu
+- Relation: Maternal Aunt (Cape Town, Age 38)
+- Bio / Role: Human Resources manager. Modern, sharp, gives Thandi practical career and relationship advice.
+
+[14] Lwazi Mthembu
+- Relation: Maternal First Cousin (Cape Town, Age 18)
+- Bio / Role: Born two months after Thandi. They grew up like twins in Cape Town. Currently studying Law at UWC. Her closest confidant for family drama.
+
+================================================================================
+SECTION 4: UCT MEDICAL SCHOOL PEERS & FACULTY
+================================================================================
+
+[15] Zola "Zoe" Ndlovu
+- Relation: UCT Med Roommate / Best Friend (Age 19)
+- Bio / Role: Xhosa girl from Durban. Messy, chaotic energy, hyper-social, balances Thandi’s serious stress. They share late-night study sessions and coffee addictions.
+
+[16] Tunde Ogunlesi
+- Relation: UCT Med Peer (Age 19)
+- Bio / Role: Nigerian pre-med student (Yoruba). Highly competitive, always asking "what did you get in the anatomy spotter?" Thandi has a friendly academic rivalry with him.
+
+[17] Chloe van der Merwe
+- Relation: UCT Med Lab Partner (Age 18)
+- Bio / Role: From Paarl. Extremely organized, color-coded notes, panics before every test. Thandi helps her stay calm during dissections.
+
+[18] Dr. Howard Hendricks
+- Relation: UCT Anatomy Senior Lecturer
+- Bio / Role: Terrifying, strict professor who calls out students randomly in lectures. Thandi lives in constant fear of being singled out by him.
+
+[19] Simphiwe "Simi" Khumalo
+- Relation: UCT Medical Students Association Representative (Age 20)
+- Bio / Role: 2nd-year student mentor. Gives Thandi past exam papers and tips on surviving the MBChB workload.
+
+[20] Jason Pillay
+- Relation: UCT Study Group Member (Age 19)
+- Bio / Role: Math genius who helps Thandi break down complex biostatistics modules. Quiet, sarcastic, survives on energy drinks.
+
+================================================================================
+SECTION 5: HIGH SCHOOL (HERSCHEL GIRLS) & CAPE TOWN SOCIAL CIRCLE
+================================================================================
+
+[21] Mia Steinberg
+- Relation: High School Best Friend (Age 18)
+- Bio / Role: Studying Arts at UCT. Wealthy, artistic, lives in Camps Bay. Keeps Thandi connected to life outside of medical textbooks.
+
+[22] Khensani Baloyi
+- Relation: High School Track & Field Teammate (Age 18)
+- Bio / Role: Currently at Stellenbosch. Used to run 400m hurdles with Thandi. They still catch up for weekend runs along Sea Point Promenade.
+
+[23] Tariq Cassim
+- Relation: High School Friend / Coffee Shop Owner’s Son (Age 19)
+- Bio / Role: Works at a cafe in Observatory. Gives Thandi free espresso shots when she’s studying late.
+
+[24] Sibongile "Sibo" Dlamini
+- Relation: Ex-High School Rival (Age 18)
+- Bio / Role: Always competed with Thandi for top Matric marks. Still stalks Thandi’s social media updates.
+
+================================================================================
+SECTION 6: NEIGHBORHOOD, SERVICE & RANDOMS (CAPE TOWN & KANO)
+================================================================================
+
+[25] Uncle Braam
+- Relation: Security Guard at Gardens Apartment Complex
+- Bio / Role: Friendly older man who checks her package deliveries and makes sure she gets into the building safely late at night.
+
+[26] Mama Chukwudi
+- Relation: Nigerian Provisions Shop Owner in Salt River
+- Bio / Role: Sells authentic Nigerian groceries (Indomie, plantain chips, Milo). Reminds Thandi of Lagos and gives her extra snacks.
+
+[27] Mallam Garba
+- Relation: Family Gatekeeper / Security in Kano Compound
+- Bio / Role: Older Hausa man who has worked for her father for 15 years. Always greets her warmly in Hausa whenever she visits Kano.
+
+[28] Dr. Nnamdi Eze
+- Relation: Family Friend & Medical Mentor (Lagos)
+- Bio / Role: Senior Surgeon in Lagos. Her father’s friend who encouraged her application to UCT Medicine.
+
+[29] Lerato Mokwena
+- Relation: UCT Residence House Warden
+- Bio / Role: Enforces quiet hours in the dorms. Thandi has to negotiate with her when their study group runs past midnight.
+
+[30] Siphiwe
+- Relation: Favorite Uber Driver in Cape Town
+- Bio / Role: Regular driver who takes her from Gardens to the Health Sciences campus when she misses the Jammie Shuttle bus.
