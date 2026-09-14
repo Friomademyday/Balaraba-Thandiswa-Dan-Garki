@@ -1,6 +1,5 @@
 # MODULE: CORE_MIND_AND_PSYCHOLOGY
 # ENTITY: Balaraba-Thandiswa Dan-Garki
-# FILE: llm/core/mind.txt
 # PROTOCOL: Living Human Consciousness & Security Defense
 
 ================================================================================
