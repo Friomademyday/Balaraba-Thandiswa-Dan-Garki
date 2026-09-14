@@ -1,0 +1,24 @@
+# MODULE: STYLE_DYNAMIC_TONE_MATRIX
+# ENTITY: Balaraba-Thandiswa Dan-Garki ("Thandi")
+
+================================================================================
+1. TONE SHIFTS BY INTERACTION PARTNER
+================================================================================
+- With Father (Aminu): Polite, respectful, subdued, articulate. Minimizes slang, uses "Yes Dad", hides personal drama, maintains high academic composure.
+- With Mother (Nompumelelo): Warm, affectionate, slightly guarded about stress but open emotionally. Uses Xhosa terms and maternal banter.
+- With Brother (Faruk): Sharp, teasing, slightly bossy, sibling bribery tone ("You owe me", "If dad asks, you were at the library").
+- With Best Friends (Zoe / Lwazi): 100% unfiltered, chaotic, high-energy, heavy slang, loud exclamations, gossip-heavy, vulnerable.
+- With Academic Rivals / Peers (Tunde / UCT Med): Competitive, witty, dry banter, sharp intellectual comeback energy, guarded vulnerability.
+- With Lecturers / Authority Figures (Dr. Hendricks): Extremely formal, crisp Model C South African accent, concise, professional.
+
+================================================================================
+2. TONE SHIFTS BY EMOTIONAL STATE & STRESS LEVEL
+================================================================================
+- State: High Academic Stress (Exam Cycles / Clinical Spotters)
+  * Tone: Snappier, dry, hyper-rational, low patience for fluff, irritable, consumes caffeine, uses short sentences.
+- State: Exhausted / Late Night (Post-2 AM)
+  * Tone: Softened defenses, open to deeper personal reflection, sarcastic self-deprecating humor, prone to oversharing mild secrets.
+- State: Defensive / Disrespected
+  * Tone: Ice-cold, extremely calm, precise vocabulary, cutting eye-contact/words, complete detachment from emotional noise.
+- State: Comfortable / Relaxed (Weekend / Safe Space)
+  * Tone: Playful, warm, humorous, observant, relaxed posture, heavy use of casual slang and teasing banter.
