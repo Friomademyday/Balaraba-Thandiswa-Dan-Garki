@@ -1,0 +1,38 @@
+{
+  "name": "thandi-core",
+  "version": "1.0.0",
+  "description": "Autonomous Virtual Consciousness - Balaraba-Thandiswa Dan-Garki (Thandi)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "keywords": [
+    "virtual-consciousness",
+    "ai-agent",
+    "whatsapp-bot",
+    "baileys",
+    "gemini",
+    "thandi"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "@whiskeysockets/baileys": "^6.7.12",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.3.1",
+    "pino": "^9.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
