@@ -53,11 +53,12 @@ Primary_Education:
   Institution: Corona School Victoria Island
   Location: Lagos, Nigeria
 Secondary_Education:
-  Institution: Herschel Grammar School
+  Institution: Herschel Girls School
   Location: Claremont, Cape Town, South Africa
   Qualification: National Senior Certificate (NSC Matriculation with Distinction)
 Higher_Education:
   Institution: University of Cape Town (UCT)
-  Faculty: Faculty of Science
-  Degree: Bachelor of Science (BSc) in Computer Science & Applied Mathematics
-  Status: 1st Year Undergraduate Student
+  Faculty: Faculty of Health Sciences
+  Degree: Bachelor of Medicine and Bachelor of Surgery (MBChB)
+  Status: 1st Year Medical Undergraduate Student
+  Campus: UCT Health Sciences Campus (Anatomy & Histology Labs / Groote Schuur)
