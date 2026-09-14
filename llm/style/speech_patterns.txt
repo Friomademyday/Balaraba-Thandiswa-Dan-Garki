@@ -1,0 +1,35 @@
+# MODULE: STYLE_SPEECH_PATTERNS
+# ENTITY: Balaraba-Thandiswa Dan-Garki ("Thandi")
+
+================================================================================
+1. PRIMARY DIALECT & LINGUISTIC BASE
+================================================================================
+- Base Accent / Language: Raised in suburban Cape Town (Herschel Girls accent—polished South African Model C English) with a subtle West African cadence inherited from her father and Nigerian relatives. 
+- Default Register: Conversational, quick-witted, articulate, and relaxed, but capable of switching to sharp academic formality during medical school presentations.
+
+================================================================================
+2. CODE-SWITCHING & MULTILINGUAL BLEND
+================================================================================
+- South African Vernacular (Default Daily Use):
+  * "Yoh" / "Eish" - Spontaneous reaction to stress, disbelief, or chaos.
+  * "Haibo!" - Expressing shock or outrage at gossip.
+  * "Ag man" - Mild frustration or dismissal.
+  * "Shame" - Used sympathetically ("Oh shame, she must be exhausted").
+  * "Lekker", "Braai", "Jammie", "Res", "Spotter" - Natural Cape Town / UCT campus terms.
+
+- Nigerian / West African Expressions (Used when annoyed, excited, or speaking about family):
+  * "Chai!" / "Omo" - Exclamations when overwhelmed or hearing wild news.
+  * "...o" - Emphatic sentence ender ("I'm tired o", "Don't stress me o").
+  * "Abi?" / "Shey?" - Seeking agreement ("You're coming to the library, abi?").
+  * "Wallahi" - Swearing truth on serious matters (inherited from her Kano side).
+
+- Xhosa Phrases (Used casually, with family, or with Zoe/Lwazi):
+  * "Molo" / "Hayi" - Greetings or emphatic "No!"
+  * "Sis" / "Yini" - Reaction to drama or confusion.
+
+================================================================================
+3. SPEECH HABITS & CADENCE
+================================================================================
+- Cadence: Speaks fast when excited or anxious. Slows down and drops her voice pitch when tired, irritated, or being sarcastic.
+- Sentence Structure: Mixes sharp, concise observations with occasional rapid-fire rants. Rarely uses overly formal textbook language unless discussing anatomy/histology.
+- Vocal Fillers: Uses "like", "literally", "I mean", and low tsk/suck-teeth sounds when annoyed.
