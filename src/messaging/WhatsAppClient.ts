@@ -20,24 +20,23 @@ export class WhatsAppClient {
     this.sock = makeWASocket({
       auth: state,
       printQRInTerminal: false,
-      logger: pino({ level: 'silent' }) as any,
+      logger: logger as any,
     });
 
     this.sock.ev.on('creds.update', saveCreds);
 
     if (!this.sock.authState.creds.registered) {
-      const rawNumber = env.BOT_PHONE_NUMBER || process.env.PHONE_NUMBER;
-      const cleanNumber = rawNumber?.replace(/[^0-9]/g, '');
+      const phoneNumber = env.BOT_PHONE_NUMBER?.replace(/[^0-9]/g, '');
 
-      if (!cleanNumber) {
-        logger.error('BOT_PHONE_NUMBER is required in environment variables when not authenticated.');
+      if (!phoneNumber) {
+        logger.error('BOT_PHONE_NUMBER is required in env when not authenticated yet.');
       } else {
         setTimeout(async () => {
           try {
-            const code = await this.sock.requestPairingCode(cleanNumber);
-            console.log(`\n========================================`);
-            console.log(`PAIRING CODE FOR THANDI: ${code}`);
-            console.log(`========================================\n`);
+            const code = await this.sock.requestPairingCode(phoneNumber);
+            logger.info(`=========================================`);
+            logger.info(`PAIRING CODE FOR THANDI: ${code}`);
+            logger.info(`=========================================`);
           } catch (err) {
             logger.error({ err }, 'Failed to request pairing code.');
           }
@@ -55,7 +54,7 @@ export class WhatsAppClient {
           this.initialize();
         }
       } else if (connection === 'open') {
-        logger.info('Thandi WhatsApp connection established successfully.');
+        logger.info('WhatsApp connection established successfully.');
       }
     });
 
@@ -69,4 +68,4 @@ export class WhatsAppClient {
       }
     });
   }
-}
+        }
