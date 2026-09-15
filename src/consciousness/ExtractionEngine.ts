@@ -1,6 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
 import { MemoryRepository } from '../database/repositories/MemoryRepository.js';
-import { UserRepository } from '../database/repositories/UserRepository.js';
 import pino from 'pino';
 
 const logger = pino({ name: 'extraction-engine' });
@@ -8,22 +7,17 @@ const logger = pino({ name: 'extraction-engine' });
 export class ExtractionEngine {
   private ai: GoogleGenAI;
   private memoryRepo = new MemoryRepository();
-  private userRepo = new UserRepository();
 
   constructor(apiKey: string) {
     this.ai = new GoogleGenAI({ apiKey });
   }
 
-  /**
-   * Background asynchronous extraction process.
-   */
   async extractAndStoreFacts(
     phoneNumber: string,
     senderName: string,
     messageText: string
   ): Promise<void> {
     try {
-      // Skip very short messages
       if (messageText.trim().length < 10) return;
 
       const prompt = `
@@ -38,7 +32,7 @@ Rules:
 `;
 
       const response = await this.ai.models.generateContent({
-        model: 'gemini-3.5-flash',
+        model: 'gemini-2.5-flash',
         contents: prompt,
         config: { responseMimeType: 'application/json' },
       });
@@ -58,4 +52,4 @@ Rules:
       logger.error({ error, phoneNumber }, 'Failed to extract facts asynchronously.');
     }
   }
-            }
+}
