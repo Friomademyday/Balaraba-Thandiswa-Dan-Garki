@@ -28,13 +28,13 @@ export class WhatsAppClient {
       },
       printQRInTerminal: false,
       logger: logger as any,
-      browser: ['Ubuntu', 'Chrome', '20.0.04'],
+      browser: ['Ubuntu', 'Chrome', '22.04.5'],
     });
 
     this.sock.ev.on('creds.update', saveCreds);
 
     if (!this.sock.authState.creds.registered) {
-      const phoneNumber = env.BOT_PHONE_NUMBER?.replace(/[^0-9]/g, '');
+      const phoneNumber = env.BOT_PHONE_NUMBER?.replace(/\D/g, '');
 
       if (!phoneNumber) {
         logger.error('BOT_PHONE_NUMBER is required in env when not authenticated yet.');
@@ -42,13 +42,14 @@ export class WhatsAppClient {
         setTimeout(async () => {
           try {
             const code = await this.sock.requestPairingCode(phoneNumber);
+            const formattedCode = code?.match(/.{1,4}/g)?.join('-') || code;
             logger.info(`=========================================`);
-            logger.info(`YOUR WHATSAPP PAIRING CODE IS: ${code}`);
+            logger.info(`YOUR WHATSAPP PAIRING CODE IS: ${formattedCode}`);
             logger.info(`=========================================`);
           } catch (err) {
             logger.error({ err }, 'Failed to request pairing code.');
           }
-        }, 3000);
+        }, 6000);
       }
     }
 
