@@ -12,7 +12,6 @@ export class ScheduleCron {
   startCronTasks(): void {
     logger.info('Initializing background cron schedules...');
 
-    // Task 1: Check Circadian Rhythm every 15 minutes
     setInterval(async () => {
       try {
         await this.stateEngine.getState();
@@ -20,5 +19,9 @@ export class ScheduleCron {
         logger.error({ err }, 'Error running state update cron.');
       }
     }, 15 * 60 * 1000);
+  }
+
+  public getDispatcher(): HumanizedDispatcher {
+    return this.dispatcher;
   }
 }
