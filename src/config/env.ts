@@ -10,6 +10,7 @@ const envSchema = z.object({
   GEMINI_MODEL: z.string().default('gemini-3.5-flash'),
   MONGODB_URI: z.string().url('MONGODB_URI must be a valid MongoDB connection string.'),
   WA_SESSION_DATA_BASE64: z.string().optional(),
+  BOT_PHONE_NUMBER: z.string().optional(),
   WA_OWNER_PHONE_NUMBER: z.string().optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 });
