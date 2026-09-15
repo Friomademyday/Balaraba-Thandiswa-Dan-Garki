@@ -1,8 +1,6 @@
 import makeWASocket, {
   DisconnectReason,
   useMultiFileAuthState,
-  fetchLatestBaileysVersion,
-  makeCacheableSignalKeyStore,
   WASocket,
 } from '@whiskeysockets/baileys';
 import { Boom } from '@hapi/boom';
@@ -18,38 +16,32 @@ export class WhatsAppClient {
 
   async initialize(): Promise<void> {
     const { state, saveCreds } = await useMultiFileAuthState('baileys_auth_info');
-    const { version } = await fetchLatestBaileysVersion();
 
     this.sock = makeWASocket({
-      version,
-      auth: {
-        creds: state.creds,
-        keys: makeCacheableSignalKeyStore(state.keys, logger as any),
-      },
+      auth: state,
       printQRInTerminal: false,
-      logger: logger as any,
-      browser: ['Ubuntu', 'Chrome', '22.04.5'],
+      logger: pino({ level: 'silent' }) as any,
     });
 
     this.sock.ev.on('creds.update', saveCreds);
 
     if (!this.sock.authState.creds.registered) {
-      const phoneNumber = env.BOT_PHONE_NUMBER?.replace(/\D/g, '');
+      const rawNumber = env.BOT_PHONE_NUMBER || process.env.PHONE_NUMBER;
+      const cleanNumber = rawNumber?.replace(/[^0-9]/g, '');
 
-      if (!phoneNumber) {
-        logger.error('BOT_PHONE_NUMBER is required in env when not authenticated yet.');
+      if (!cleanNumber) {
+        logger.error('BOT_PHONE_NUMBER is required in environment variables when not authenticated.');
       } else {
         setTimeout(async () => {
           try {
-            const code = await this.sock.requestPairingCode(phoneNumber);
-            const formattedCode = code?.match(/.{1,4}/g)?.join('-') || code;
-            logger.info(`=========================================`);
-            logger.info(`YOUR WHATSAPP PAIRING CODE IS: ${formattedCode}`);
-            logger.info(`=========================================`);
+            const code = await this.sock.requestPairingCode(cleanNumber);
+            console.log(`\n========================================`);
+            console.log(`PAIRING CODE FOR THANDI: ${code}`);
+            console.log(`========================================\n`);
           } catch (err) {
             logger.error({ err }, 'Failed to request pairing code.');
           }
-        }, 6000);
+        }, 3000);
       }
     }
 
@@ -63,7 +55,7 @@ export class WhatsAppClient {
           this.initialize();
         }
       } else if (connection === 'open') {
-        logger.info('WhatsApp connection established successfully.');
+        logger.info('Thandi WhatsApp connection established successfully.');
       }
     });
 
