@@ -8,6 +8,7 @@ import makeWASocket, {
 import { Boom } from '@hapi/boom';
 import pino from 'pino';
 import { MessageIngestor } from './MessageIngestor.js';
+import { env } from '../config/env.js';
 
 const logger = pino({ name: 'whatsapp-client', level: 'info' });
 
@@ -25,12 +26,31 @@ export class WhatsAppClient {
         creds: state.creds,
         keys: makeCacheableSignalKeyStore(state.keys, logger as any),
       },
-      printQRInTerminal: true,
+      printQRInTerminal: false,
       logger: logger as any,
-      browser: ['Thandi Core', 'Chrome', '1.0.0'],
+      browser: ['Ubuntu', 'Chrome', '20.0.04'],
     });
 
     this.sock.ev.on('creds.update', saveCreds);
+
+    if (!this.sock.authState.creds.registered) {
+      const phoneNumber = env.BOT_PHONE_NUMBER?.replace(/[^0-9]/g, '');
+
+      if (!phoneNumber) {
+        logger.error('BOT_PHONE_NUMBER is required in env when not authenticated yet.');
+      } else {
+        setTimeout(async () => {
+          try {
+            const code = await this.sock.requestPairingCode(phoneNumber);
+            logger.info(`=========================================`);
+            logger.info(`YOUR WHATSAPP PAIRING CODE IS: ${code}`);
+            logger.info(`=========================================`);
+          } catch (err) {
+            logger.error({ err }, 'Failed to request pairing code.');
+          }
+        }, 3000);
+      }
+    }
 
     this.sock.ev.on('connection.update', (update) => {
       const { connection, lastDisconnect } = update;
@@ -46,7 +66,6 @@ export class WhatsAppClient {
       }
     });
 
-    // Pass socket reference to MessageIngestor
     this.messageIngestor = new MessageIngestor(this.sock);
 
     this.sock.ev.on('messages.upsert', async (m) => {
