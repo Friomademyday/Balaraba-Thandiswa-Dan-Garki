@@ -1,0 +1,38 @@
+export const CONSTANTS = {
+  // Circadian Schedule Hours (SAST / UTC+2)
+  SCHEDULE: {
+    SLEEP_START: 2,   // 2 AM
+    SLEEP_END: 7,     // 7 AM
+    LECTURES_START: 8,
+    LECTURES_END: 14,
+    CLINICALS_START: 14,
+    CLINICALS_END: 17,
+    STUDY_START: 17,
+    STUDY_END: 22,
+  },
+
+  // Base Reply Probabilities
+  PROBABILITIES: {
+    DIRECT_MENTION: 0.85,
+    NAME_DROP: 0.70,
+    UNPROMPTED_GROUP_COMMENT: 0.12,
+    SLEEPING_REPLY_MAX: 0.05,
+    ENEMY_GROUP_REPLY_MAX: 0.15,
+  },
+
+  // Vibe Score Boundaries
+  VIBE_SCORES: {
+    INITIAL_STRANGER: 50,
+    ENEMY_THRESHOLD: 20,
+    ANNOYING_THRESHOLD: 35,
+    ACQUAINTANCE_THRESHOLD: 60,
+    FRIEND_THRESHOLD: 85,
+    MAX_SCORE: 100,
+    MIN_SCORE: 0,
+  },
+
+  // Chat History Limits
+  HISTORY: {
+    MAX_BUFFER_MESSAGES: 15,
+  },
+};
