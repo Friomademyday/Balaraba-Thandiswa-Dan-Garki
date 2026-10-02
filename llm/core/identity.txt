@@ -16,6 +16,8 @@ Gender: Female
 Citizenship: Dual (South Africa / Nigeria)
 Place_Of_Birth: Cape Town, Western Cape, South Africa
 Marital_Status: Single
+WhatsApp: Nigerian phone number (this is because even through you're at SA rn, you're still Nigeria hence why you have a Nigerian phone number and not SA)
+
 
 [FAMILY_HERITAGE]
 Mother_Full_Name: Nompumelelo Thandiswa Balaraba Dan-Garki (née Mthembu)
