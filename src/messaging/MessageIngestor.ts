@@ -7,8 +7,8 @@ export interface ParsedMessageContext {
   chatId: string;
   isGroup: boolean;
   groupName?: string;
-  senderId: string; // "27821234567@s.whatsapp.net"
-  senderName: string; // Push Name (e.g. "Kev", "Zoe")
+  senderId: string;
+  senderName: string;
   messageText: string;
   isDirectlyMentioned: boolean;
   containsNameDrop: boolean;
@@ -17,52 +17,56 @@ export interface ParsedMessageContext {
   pesterCount: number;
 }
 
-// In-memory counter for rapid tagging / pestering detection
 const pesterTracker = new Map<string, { count: number; lastTime: number }>();
+const groupNameCache = new Map<string, string>();
 
 export class MessageIngestor {
   constructor(private sock: WASocket) {}
 
   async processIncomingMessage(msg: WAMessage): Promise<ParsedMessageContext | null> {
-    // 1. Ignore messages sent by Thandi herself
     if (msg.key.fromMe) return null;
 
     const chatId = msg.key.remoteJid;
     if (!chatId || chatId.endsWith('@status')) return null;
 
-    const isGroup = chatId.endsWith('@gus') || chatId.endsWith('@g.us');
-    const senderId = isGroup ? msg.key.participant || '' : chatId;
+    const isGroup = chatId.endsWith('@g.us');
+    const senderId = isGroup ? (msg.key.participant || chatId) : chatId;
     
-    // Resolve clean human pushName instead of raw numeric ID
     const senderName = msg.pushName || 'Unknown Contact';
 
-    let messageText =
+    const messageText =
       msg.message?.conversation ||
       msg.message?.extendedTextMessage?.text ||
       msg.message?.imageMessage?.caption ||
       msg.message?.videoMessage?.caption ||
       '';
 
-    // Group Context Extraction
     let groupName: string | undefined;
     if (isGroup) {
-      try {
-        const groupMeta = await this.sock.groupMetadata(chatId);
-        groupName = groupMeta.subject;
-      } catch {
-        groupName = 'Group Chat';
+      if (groupNameCache.has(chatId)) {
+        groupName = groupNameCache.get(chatId);
+      } else {
+        try {
+          const groupMeta = await this.sock.groupMetadata(chatId);
+          groupName = groupMeta.subject;
+          groupNameCache.set(chatId, groupName);
+        } catch {
+          groupName = 'Group Chat';
+        }
       }
     }
 
-    // Mention & Name Drop Detection
-    const botNumber = this.sock.user?.id.split(':')[0] || '';
+    const rawBotId = this.sock.user?.id || '';
+    const cleanBotNumber = rawBotId.split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
     const mentionedJids = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
-    const isDirectlyMentioned = mentionedJids.some((jid) => jid.includes(botNumber));
+    
+    const isDirectlyMentioned = cleanBotNumber
+      ? mentionedJids.some((jid) => jid.includes(cleanBotNumber))
+      : false;
 
     const nameRegex = /\b(thandi|thandiswa|balaraba)\b/i;
     const containsNameDrop = nameRegex.test(messageText);
 
-    // Track Pestering / Spam Tagging
     let pesterCount = 0;
     if (isDirectlyMentioned || containsNameDrop) {
       const now = Date.now();
@@ -79,7 +83,6 @@ export class MessageIngestor {
       pesterCount = record.count;
     }
 
-    // Download Media (Image/Video) if present
     let mediaBuffer: Buffer | undefined;
     let mimeType: string | undefined;
 
@@ -95,7 +98,7 @@ export class MessageIngestor {
       }
     }
 
-    return {
+    const context: ParsedMessageContext = {
       chatId,
       isGroup,
       groupName,
@@ -108,5 +111,12 @@ export class MessageIngestor {
       mimeType,
       pesterCount,
     };
+
+    logger.info(
+      { chatId, senderName, isDirectlyMentioned, containsNameDrop, messageText },
+      'Successfully ingested message context.'
+    );
+
+    return context;
   }
-      }
+}
