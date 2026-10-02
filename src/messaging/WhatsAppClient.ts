@@ -12,7 +12,7 @@ const logger = pino({ name: 'whatsapp-client', level: 'info' });
 
 export class WhatsAppClient {
   public sock!: WASocket;
-  private messageIngestor!: MessageIngestor;
+  public messageIngestor!: MessageIngestor;
 
   async initialize(): Promise<void> {
     const { state, saveCreds } = await useMultiFileAuthState('baileys_auth_info');
@@ -58,14 +58,7 @@ export class WhatsAppClient {
       }
     });
 
+    // Instantiate MessageIngestor bound to the active socket
     this.messageIngestor = new MessageIngestor(this.sock);
-
-    this.sock.ev.on('messages.upsert', async (m) => {
-      if (m.type === 'notify') {
-        for (const msg of m.messages) {
-          await this.messageIngestor.processIncomingMessage(msg);
-        }
-      }
-    });
   }
-        }
+}
