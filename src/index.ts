@@ -12,6 +12,7 @@ import { GeminiClient } from './llm/GeminiClient.js';
 import { UserRepository } from './database/repositories/UserRepository.js';
 import { MemoryRepository } from './database/repositories/MemoryRepository.js';
 import { ChatHistory } from './database/models/ChatHistory.js';
+import { ParsedMessageContext } from './messaging/MessageIngestor.js';
 import pino from 'pino';
 
 const logger = pino({ name: 'main-orchestrator', level: env.LOG_LEVEL });
@@ -36,116 +37,128 @@ async function bootstrap() {
   const waClient = new WhatsAppClient();
   await waClient.initialize();
 
-  const dispatcher = new HumanizedDispatcher(waClient.sock);
+  // Initialize dispatcher with dynamic socket getter so it never holds a dead socket
+  const getSocket = () => waClient.sock;
+  const dispatcher = new HumanizedDispatcher(getSocket() as any);
+  
   const cron = new ScheduleCron(dispatcher);
   cron.startCronTasks();
 
-  // 4. Register WhatsApp Event Processing Loop
+  // 4. Centralized Message Processing Handler
+  async function handleParsedMessage(msgContext: ParsedMessageContext) {
+    if (!msgContext || !msgContext.messageText) return;
+
+    logger.info(
+      { sender: msgContext.senderName, chat: msgContext.chatId, text: msgContext.messageText },
+      'Processing incoming message event...'
+    );
+
+    // Step A: Fetch or Create Sender Profile & State
+    const user = await userRepo.getOrCreateUser(
+      msgContext.senderId,
+      msgContext.senderName,
+      msgContext.groupName || 'Direct Message'
+    );
+
+    const globalState = await stateEngine.getState();
+
+    // Step B: Autonomous Decision Check
+    const decision = decisionEngine.evaluate(
+      !msgContext.isGroup,
+      msgContext.isDirectlyMentioned,
+      msgContext.containsNameDrop,
+      user,
+      globalState,
+      msgContext.messageText
+    );
+
+    if (!decision.shouldReply) {
+      logger.info({ reason: decision.reason }, 'Thandi chose not to respond.');
+      return;
+    }
+
+    // Step C: Retrieve Memories & Recent Chat Buffer
+    const memoriesFormatted = await memoryRepo.getFormattedUserContext(msgContext.senderId);
+    const toneGuidance = familiarityEngine.getToneGuidance(user);
+
+    let chatHistory = await ChatHistory.findOne({ chatId: msgContext.chatId });
+    const historyText = chatHistory
+      ? chatHistory.messages
+          .slice(-10)
+          .map((m) => `${m.senderName}: ${m.messageText}`)
+          .join('\n')
+      : 'No previous history.';
+
+    // Step D: Build Context Payload & Call Gemini LLM Engine
+    const payload = contextBuilder.buildPayload(
+      user,
+      globalState,
+      msgContext,
+      memoriesFormatted,
+      historyText,
+      toneGuidance
+    );
+
+    const generatedResponse = await geminiClient.generateConsciousResponse(
+      payload.systemInstruction,
+      payload.userPrompt,
+      msgContext.mediaBuffer,
+      msgContext.mimeType
+    );
+
+    if (!generatedResponse || !generatedResponse.trim()) {
+      logger.warn('Gemini produced an empty response.');
+      return;
+    }
+
+    // Step E: Dispatch Output via Humanized Dispatcher
+    // Always attach active socket instance before sending
+    dispatcher['sock'] = waClient.sock;
+    await dispatcher.sendHumanizedResponse(
+      msgContext.chatId,
+      generatedResponse,
+      decision.delayMs
+    );
+
+    // Step F: Save Messages to Chat History Buffer
+    if (!chatHistory) {
+      chatHistory = new ChatHistory({ chatId: msgContext.chatId, isGroup: msgContext.isGroup, messages: [] });
+    }
+    chatHistory.messages.push(
+      {
+        senderId: msgContext.senderId,
+        senderName: msgContext.senderName,
+        messageText: msgContext.messageText,
+        isThandi: false,
+        timestamp: new Date(),
+      },
+      {
+        senderId: waClient.sock.user?.id || 'thandi',
+        senderName: 'Thandi',
+        messageText: generatedResponse,
+        isThandi: true,
+        timestamp: new Date(),
+      }
+    );
+    chatHistory.lastActivity = new Date();
+    await chatHistory.save();
+
+    // Step G: Asynchronous Background Fact Extraction
+    extractionEngine
+      .extractAndStoreFacts(msgContext.senderId, msgContext.senderName, msgContext.messageText)
+      .catch((err) => logger.error({ err }, 'Background extraction error.'));
+  }
+
+  // 5. Single WhatsApp Event Listener Registration
   waClient.sock.ev.on('messages.upsert', async (m) => {
     if (m.type !== 'notify') return;
 
     for (const msg of m.messages) {
       try {
-        // Step A: Parse Incoming Message & Identity
         const msgContext = await waClient['messageIngestor'].processIncomingMessage(msg);
-        if (!msgContext || !msgContext.messageText) continue;
-
-        logger.info(
-          { sender: msgContext.senderName, chat: msgContext.chatId },
-          'Processing incoming message event...'
-        );
-
-        // Step B: Fetch or Create Sender Profile & State
-        const user = await userRepo.getOrCreateUser(
-          msgContext.senderId,
-          msgContext.senderName,
-          msgContext.groupName || 'Direct Message'
-        );
-
-        const globalState = await stateEngine.getState();
-
-        // Step C: Autonomous Decision Check (Reply, Ignore, or Drop)
-        const decision = decisionEngine.evaluate(
-          !msgContext.isGroup,
-          msgContext.isDirectlyMentioned,
-          msgContext.containsNameDrop,
-          user,
-          globalState,
-          msgContext.messageText
-        );
-
-        if (!decision.shouldReply) {
-          logger.info({ reason: decision.reason }, 'Thandi chose not to respond.');
-          continue;
+        if (msgContext) {
+          await handleParsedMessage(msgContext);
         }
-
-        // Step D: Retrieve Memories & Recent Chat Buffer
-        const memoriesFormatted = await memoryRepo.getFormattedUserContext(msgContext.senderId);
-        const toneGuidance = familiarityEngine.getToneGuidance(user);
-
-        // Fetch recent chat history from MongoDB
-        let chatHistory = await ChatHistory.findOne({ chatId: msgContext.chatId });
-        const historyText = chatHistory
-          ? chatHistory.messages
-              .slice(-10)
-              .map((m) => `${m.senderName}: ${m.messageText}`)
-              .join('\n')
-          : 'No previous history.';
-
-        // Step E: Build Context Payload & Call Gemini LLM Engine
-        const payload = contextBuilder.buildPayload(
-          user,
-          globalState,
-          msgContext,
-          memoriesFormatted,
-          historyText,
-          toneGuidance
-        );
-
-        const generatedResponse = await geminiClient.generateConsciousResponse(
-          payload.systemInstruction,
-          payload.userPrompt,
-          msgContext.mediaBuffer,
-          msgContext.mimeType
-        );
-
-        if (!generatedResponse.trim()) continue;
-
-        // Step F: Dispatch Output via Humanized Dispatcher (Typing delay + split messages)
-        await dispatcher.sendHumanizedResponse(
-          msgContext.chatId,
-          generatedResponse,
-          decision.delayMs
-        );
-
-        // Step G: Save Messages to Chat History Buffer
-        if (!chatHistory) {
-          chatHistory = new ChatHistory({ chatId: msgContext.chatId, isGroup: msgContext.isGroup, messages: [] });
-        }
-        chatHistory.messages.push(
-          {
-            senderId: msgContext.senderId,
-            senderName: msgContext.senderName,
-            messageText: msgContext.messageText,
-            isThandi: false,
-            timestamp: new Date(),
-          },
-          {
-            senderId: waClient.sock.user?.id || 'thandi',
-            senderName: 'Thandi',
-            messageText: generatedResponse,
-            isThandi: true,
-            timestamp: new Date(),
-          }
-        );
-        chatHistory.lastActivity = new Date();
-        await chatHistory.save();
-
-        // Step H: Asynchronous Background Fact Extraction (No latency impact)
-        extractionEngine
-          .extractAndStoreFacts(msgContext.senderId, msgContext.senderName, msgContext.messageText)
-          .catch((err) => logger.error({ err }, 'Background extraction error.'));
-
       } catch (error) {
         logger.error({ error }, 'Error in main message processing orchestrator loop.');
       }
