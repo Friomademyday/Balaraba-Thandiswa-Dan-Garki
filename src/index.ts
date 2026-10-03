@@ -112,7 +112,6 @@ async function bootstrap() {
     }
 
     // Step E: Dispatch Output via Humanized Dispatcher
-    // Always attach active socket instance before sending
     dispatcher['sock'] = waClient.sock;
     await dispatcher.sendHumanizedResponse(
       msgContext.chatId,
@@ -155,7 +154,7 @@ async function bootstrap() {
 
     for (const msg of m.messages) {
       try {
-        const msgContext = await waClient['messageIngestor'].processIncomingMessage(msg);
+        const msgContext = await waClient.messageIngestor.processIncomingMessage(msg);
         if (msgContext) {
           await handleParsedMessage(msgContext);
         }
