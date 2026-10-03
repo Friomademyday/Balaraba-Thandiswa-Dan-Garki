@@ -24,99 +24,113 @@ export class MessageIngestor {
   constructor(private sock: WASocket) {}
 
   async processIncomingMessage(msg: WAMessage): Promise<ParsedMessageContext | null> {
-    if (msg.key.fromMe) return null;
+    try {
+      if (!msg || !msg.message || msg.key.fromMe) return null;
 
-    const chatId = msg.key.remoteJid;
-    if (!chatId || chatId.endsWith('@status')) return null;
+      const chatId = msg.key.remoteJid;
+      if (!chatId || chatId.endsWith('@status')) return null;
 
-    const isGroup = chatId.endsWith('@g.us');
-    const senderId = isGroup ? (msg.key.participant || chatId) : chatId;
-    
-    const senderName = msg.pushName || 'Unknown Contact';
+      const isGroup = chatId.endsWith('@g.us');
+      const senderId = isGroup ? (msg.key.participant || chatId) : chatId;
+      const senderName = msg.pushName || 'Unknown Contact';
 
-    const messageText =
-      msg.message?.conversation ||
-      msg.message?.extendedTextMessage?.text ||
-      msg.message?.imageMessage?.caption ||
-      msg.message?.videoMessage?.caption ||
-      '';
+      // Safely unwrap ephemeral or view-once messages
+      const messageContent =
+        msg.message.ephemeralMessage?.message ||
+        msg.message.viewOnceMessage?.message ||
+        msg.message;
 
-    let groupName: string | undefined;
-    if (isGroup) {
-      if (groupNameCache.has(chatId)) {
-        groupName = groupNameCache.get(chatId);
-      } else {
-        try {
-          const groupMeta = await this.sock.groupMetadata(chatId);
-          groupName = groupMeta.subject;
-          groupNameCache.set(chatId, groupName);
-        } catch {
-          groupName = 'Group Chat';
+      const messageText =
+        messageContent.conversation ||
+        messageContent.extendedTextMessage?.text ||
+        messageContent.imageMessage?.caption ||
+        messageContent.videoMessage?.caption ||
+        '';
+
+      // If there's no text and no image/video, ignore system messages or audio notes
+      const isImage = !!messageContent.imageMessage;
+      const isVideo = !!messageContent.videoMessage;
+      if (!messageText.trim() && !isImage && !isVideo) {
+        return null;
+      }
+
+      let groupName: string | undefined;
+      if (isGroup) {
+        if (groupNameCache.has(chatId)) {
+          groupName = groupNameCache.get(chatId);
+        } else {
+          try {
+            const groupMeta = await this.sock.groupMetadata(chatId);
+            groupName = groupMeta.subject;
+            if (groupName) groupNameCache.set(chatId, groupName);
+          } catch {
+            groupName = 'Group Chat';
+          }
         }
       }
-    }
 
-    const rawBotId = this.sock.user?.id || '';
-    const cleanBotNumber = rawBotId.split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
-    const mentionedJids = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
-    
-    const isDirectlyMentioned = cleanBotNumber
-      ? mentionedJids.some((jid) => jid.includes(cleanBotNumber))
-      : false;
+      const rawBotId = this.sock?.user?.id || '';
+      const cleanBotNumber = rawBotId ? rawBotId.split('@')[0].split(':')[0].replace(/[^0-9]/g, '') : '';
+      const mentionedJids = messageContent.extendedTextMessage?.contextInfo?.mentionedJid || [];
+      
+      const isDirectlyMentioned = cleanBotNumber
+        ? mentionedJids.some((jid: string) => jid.includes(cleanBotNumber))
+        : false;
 
-    const nameRegex = /\b(thandi|thandiswa|balaraba)\b/i;
-    const containsNameDrop = nameRegex.test(messageText);
+      const nameRegex = /\b(thandi|thandiswa|balaraba)\b/i;
+      const containsNameDrop = nameRegex.test(messageText);
 
-    let pesterCount = 0;
-    if (isDirectlyMentioned || containsNameDrop) {
-      const now = Date.now();
-      const trackKey = `${chatId}:${senderId}`;
-      const record = pesterTracker.get(trackKey) || { count: 0, lastTime: now };
+      let pesterCount = 0;
+      if (isDirectlyMentioned || containsNameDrop) {
+        const now = Date.now();
+        const trackKey = `${chatId}:${senderId}`;
+        const record = pesterTracker.get(trackKey) || { count: 0, lastTime: now };
 
-      if (now - record.lastTime < 60000) {
-        record.count += 1;
-      } else {
-        record.count = 1;
+        if (now - record.lastTime < 60000) {
+          record.count += 1;
+        } else {
+          record.count = 1;
+        }
+        record.lastTime = now;
+        pesterTracker.set(trackKey, record);
+        pesterCount = record.count;
       }
-      record.lastTime = now;
-      pesterTracker.set(trackKey, record);
-      pesterCount = record.count;
-    }
 
-    let mediaBuffer: Buffer | undefined;
-    let mimeType: string | undefined;
+      let mediaBuffer: Buffer | undefined;
+      let mimeType: string | undefined;
 
-    const isImage = !!msg.message?.imageMessage;
-    const isVideo = !!msg.message?.videoMessage;
-
-    if (isImage || isVideo) {
-      try {
-        mediaBuffer = (await downloadMediaMessage(msg, 'buffer', {})) as Buffer;
-        mimeType = isImage ? msg.message?.imageMessage?.mimetype || 'image/jpeg' : 'video/mp4';
-      } catch (err) {
-        logger.error({ err }, 'Failed to download media attachment.');
+      if (isImage || isVideo) {
+        try {
+          mediaBuffer = (await downloadMediaMessage(msg, 'buffer', {})) as Buffer;
+          mimeType = isImage ? messageContent.imageMessage?.mimetype || 'image/jpeg' : 'video/mp4';
+        } catch (err) {
+          logger.error({ err }, 'Failed to download media attachment.');
+        }
       }
+
+      const context: ParsedMessageContext = {
+        chatId,
+        isGroup,
+        groupName,
+        senderId,
+        senderName,
+        messageText,
+        isDirectlyMentioned,
+        containsNameDrop,
+        mediaBuffer,
+        mimeType,
+        pesterCount,
+      };
+
+      logger.info(
+        { chatId, senderName, isDirectlyMentioned, containsNameDrop, messageText },
+        'Successfully ingested message context.'
+      );
+
+      return context;
+    } catch (err) {
+      logger.error({ err }, 'Error inside MessageIngestor processing.');
+      return null;
     }
-
-    const context: ParsedMessageContext = {
-      chatId,
-      isGroup,
-      groupName,
-      senderId,
-      senderName,
-      messageText,
-      isDirectlyMentioned,
-      containsNameDrop,
-      mediaBuffer,
-      mimeType,
-      pesterCount,
-    };
-
-    logger.info(
-      { chatId, senderName, isDirectlyMentioned, containsNameDrop, messageText },
-      'Successfully ingested message context.'
-    );
-
-    return context;
   }
 }
