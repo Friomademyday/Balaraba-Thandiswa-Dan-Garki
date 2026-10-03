@@ -169,21 +169,25 @@ async function bootstrap() {
       .catch((err) => logger.error({ err }, 'Background extraction error.'));
   }
 
-  // 5. Single WhatsApp Event Listener Registration
-  waClient.sock.ev.on('messages.upsert', async (m) => {
-    if (m.type !== 'notify') return;
+  // 5. Dynamic Event Binding
+  const attachMessageListener = () => {
+    waClient.sock.ev.on('messages.upsert', async (m) => {
+      if (m.type !== 'notify') return;
 
-    for (const msg of m.messages) {
-      try {
-        const msgContext = await waClient.messageIngestor.processIncomingMessage(msg);
-        if (msgContext) {
-          await handleParsedMessage(msgContext);
+      for (const msg of m.messages) {
+        try {
+          const msgContext = await waClient.messageIngestor.processIncomingMessage(msg);
+          if (msgContext) {
+            await handleParsedMessage(msgContext);
+          }
+        } catch (error) {
+          logger.error({ error }, 'Error in main message processing orchestrator loop.');
         }
-      } catch (error) {
-        logger.error({ error }, 'Error in main message processing orchestrator loop.');
       }
-    }
-  });
+    });
+  };
+
+  attachMessageListener();
 
   logger.info('Thandi core orchestrator is fully active and listening.');
 }
