@@ -2,13 +2,21 @@ import makeWASocket, {
   DisconnectReason,
   useMultiFileAuthState,
   WASocket,
+  fetchLatestBaileysVersion,
+  makeCacheableSignalKeyStore,
 } from '@whiskeysockets/baileys';
 import { Boom } from '@hapi/boom';
 import pino from 'pino';
 import { MessageIngestor } from './MessageIngestor.js';
 import { env } from '../config/env.js';
 
-const logger = pino({ name: 'whatsapp-client', level: 'info' });
+const logger = pino({
+  name: 'whatsapp-client',
+  level: 'trace',
+  serializers: {
+    err: pino.stdSerializers.err,
+  },
+});
 
 export class WhatsAppClient {
   public sock!: WASocket;
@@ -16,11 +24,17 @@ export class WhatsAppClient {
 
   async initialize(): Promise<void> {
     const { state, saveCreds } = await useMultiFileAuthState('baileys_auth_info');
+    const { version } = await fetchLatestBaileysVersion();
 
     this.sock = makeWASocket({
-      auth: state,
+      version,
+      auth: {
+        creds: state.creds,
+        keys: makeCacheableSignalKeyStore(state.keys, logger as any),
+      },
       printQRInTerminal: false,
       logger: logger as any,
+      syncFullHistory: false,
     });
 
     this.sock.ev.on('creds.update', saveCreds);
@@ -47,9 +61,21 @@ export class WhatsAppClient {
     this.sock.ev.on('connection.update', (update) => {
       const { connection, lastDisconnect } = update;
       if (connection === 'close') {
-        const shouldReconnect =
-          (lastDisconnect?.error as Boom)?.output?.statusCode !== DisconnectReason.loggedOut;
-        logger.warn({ shouldReconnect }, 'Connection closed.');
+        const error = lastDisconnect?.error as Boom | undefined;
+        const statusCode = error?.output?.statusCode;
+        const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
+
+        logger.error(
+          {
+            err: error,
+            rawError: lastDisconnect?.error,
+            statusCode,
+            shouldReconnect,
+            stack: error?.stack,
+          },
+          'WhatsApp Connection Closed with detailed diagnostics'
+        );
+
         if (shouldReconnect) {
           this.initialize();
         }
@@ -57,6 +83,12 @@ export class WhatsAppClient {
         logger.info('WhatsApp connection established successfully.');
       }
     });
+
+    if (this.sock.ws) {
+      this.sock.ws.on('error', (err: any) => {
+        logger.error({ err, stack: err?.stack }, 'Raw WebSocket Error Caught');
+      });
+    }
 
     // Instantiate MessageIngestor bound to the active socket
     this.messageIngestor = new MessageIngestor(this.sock);
