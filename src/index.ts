@@ -17,6 +17,27 @@ import pino from 'pino';
 
 const logger = pino({ name: 'main-orchestrator', level: env.LOG_LEVEL });
 
+process.on('uncaughtException', (err) => {
+  logger.error(
+    {
+      err,
+      message: err.message,
+      stack: err.stack,
+    },
+    'UNCAUGHT EXCEPTION DETECTED'
+  );
+});
+
+process.on('unhandledRejection', (reason: any, promise) => {
+  logger.error(
+    {
+      reason,
+      stack: reason?.stack || reason,
+    },
+    'UNHANDLED PROMISE REJECTION DETECTED'
+  );
+});
+
 async function bootstrap() {
   logger.info('Starting Thandi Virtual Consciousness Engine...');
 
