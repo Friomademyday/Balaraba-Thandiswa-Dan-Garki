@@ -28,7 +28,7 @@ process.on('uncaughtException', (err) => {
   );
 });
 
-process.on('unhandledRejection', (reason: any, promise) => {
+process.on('unhandledRejection', (reason: any, _promise) => {
   logger.error(
     {
       reason,
