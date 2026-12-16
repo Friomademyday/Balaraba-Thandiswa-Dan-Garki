@@ -138,3 +138,6 @@ For anyone maintaining, extending, or hardening the repository:
 - **Model configuration:** `ExtractionEngine` hardcodes a model identifier rather than using a single shared configuration source.
 - **State and loop wiring:** Hook `FamiliarityEngine.processInteraction()` into the main message flow if dynamic vibe/observation updates are desired, enforce zero-energy rules consistently in `DecisionEngine`, use explicit timezone conversion (such as SAST) instead of relying solely on `Date().getHours()`, cap or prune `ChatHistory` growth in MongoDB, and guard `WhatsAppClient.initialize()` against recursive reconnect loops.
 - **Safety and verification:** Pair prompt-level boundaries with application-level checks where needed, and add automated tests and CI workflows.
+
+
+WhatsApp warning: WhatsApp does not officially support or permit automated systems, bots, or unofficial clients like Baileys, and running an automated account can risk temporary or permanent account bans or restrictions.
